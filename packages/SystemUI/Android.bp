@@ -508,6 +508,7 @@ android_library {
         "src/**/I*.aidl",
         "compose/features/src/**/*.kt",
         "compose/facade/enabled/src/**/*.kt",
+        ":faltu-depth-srcs",
         ":faltu-island-srcs",
     ] + select(product_variable("debuggable"), {
         true: [":DebugJavaFiles"],
@@ -693,6 +694,9 @@ android_library {
         "wm_shell_protolog-groups",
     ] + select(soong_config_variable("faltu", "private_island"), {
         "true": ["faltu-island-res"],
+        default: [],
+    }) + select(soong_config_variable("faltu", "private_depth"), {
+        "true": ["faltu-depth-res"],
         default: [],
     }),
     enable_ksp: true,

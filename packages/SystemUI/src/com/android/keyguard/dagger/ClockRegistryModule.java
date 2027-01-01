@@ -27,6 +27,7 @@ import com.android.systemui.dagger.SysUISingleton;
 import com.android.systemui.dagger.qualifiers.Application;
 import com.android.systemui.dagger.qualifiers.Background;
 import com.android.systemui.dagger.qualifiers.Main;
+import com.android.systemui.faltu.FaltuClocks;
 import com.android.systemui.plugins.PluginManager;
 import com.android.systemui.plugins.keyguard.ui.clocks.ClockMessageBuffers;
 import com.android.systemui.res.R;
@@ -64,11 +65,11 @@ public abstract class ClockRegistryModule {
                 mainDispatcher,
                 bgDispatcher,
                 /* handleAllUsers= */ true,
-                new DefaultClockProvider(
+                FaltuClocks.wrap(context, new DefaultClockProvider(
                         layoutInflater,
                         resources,
                         vibrator
-                ),
+                )),
                 context.getString(R.string.lockscreen_clock_id_fallback),
                 clockBuffers,
                 /* keepAllLoaded = */ false,
