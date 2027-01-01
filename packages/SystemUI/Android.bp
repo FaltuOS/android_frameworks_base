@@ -508,6 +508,7 @@ android_library {
         "src/**/I*.aidl",
         "compose/features/src/**/*.kt",
         "compose/facade/enabled/src/**/*.kt",
+        ":faltu-island-srcs",
     ] + select(product_variable("debuggable"), {
         true: [":DebugJavaFiles"],
         false: [":ReleaseJavaFiles"],
@@ -690,7 +691,10 @@ android_library {
         "view_capture",
         "wifi_aconfig_flags_lib",
         "wm_shell_protolog-groups",
-    ],
+    ] + select(soong_config_variable("faltu", "private_island"), {
+        "true": ["faltu-island-res"],
+        default: [],
+    }),
     enable_ksp: true,
     // Declares the relative path containing checked-in historical Room schemas,
     // instructing Soong to automatically mount them and export new schemas hermetically

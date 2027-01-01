@@ -75,6 +75,7 @@ import com.android.systemui.display.DisplayModule;
 import com.android.systemui.doze.dagger.DozeComponent;
 import com.android.systemui.doze.dagger.RootDozeModule;
 import com.android.systemui.dreams.dagger.DreamModule;
+import com.android.systemui.faltu.FaltuIslandModule;
 import com.android.systemui.flags.FeatureFlags;
 import com.android.systemui.flags.FlagDependenciesModule;
 import com.android.systemui.flags.FlagsModule;
@@ -259,6 +260,7 @@ import javax.inject.Named;
         DreamModule.class,
         EventLogModule.class,
         FalsingModule.class,
+        FaltuIslandModule.class,
         FlagsModule.class,
         FlagDependenciesModule.class,
         FooterActionsModule.class,
