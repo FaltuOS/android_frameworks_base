@@ -164,6 +164,17 @@ public class AmbientDisplayConfiguration {
                 && doubleTapSensorAvailable();
     }
 
+    /**
+     * Whether a double tap only shows the time. If that is there all the time already, it has to
+     * turn on the screen.
+     */
+    @Hide
+    public boolean doubleTapGestureAmbient(int user) {
+        return boolSettingDefaultOff("doze_double_tap_gesture_ambient", user)
+                && doubleTapGestureEnabled(user) && pulseOnNotificationEnabled(user)
+                && !alwaysOnEnabled(user);
+    }
+
     @Hide
     public boolean doubleTapSensorAvailable() {
         return !TextUtils.isEmpty(doubleTapSensorType());

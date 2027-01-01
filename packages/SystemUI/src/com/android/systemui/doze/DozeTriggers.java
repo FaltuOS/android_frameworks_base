@@ -380,12 +380,23 @@ public class DozeTriggers implements DozeMachine.Part {
         return mKeyguardStateController.isOccluded();
     }
 
+    private boolean isPulsing() {
+        // The state can't be asked for in the middle of a transition.
+        return mMachine.isExecutingTransition()
+                || mMachine.getState() == DozeMachine.State.DOZE_REQUEST_PULSE
+                || mMachine.getState() == DozeMachine.State.DOZE_PULSING
+                || mMachine.getState() == DozeMachine.State.DOZE_PULSING_BRIGHT;
+    }
+
     private boolean dozeInsteadOfWake(@DozeLog.Reason int reason) {
         switch (reason) {
             case DozeLog.REASON_SENSOR_PICKUP:
                 return mConfig.pickupGestureAmbient(UserHandle.USER_CURRENT);
             case DozeLog.REASON_SENSOR_TAP:
                 return mConfig.tapGestureAmbient(UserHandle.USER_CURRENT);
+            case DozeLog.REASON_SENSOR_DOUBLE_TAP:
+                // The second one turns on the screen.
+                return !isPulsing() && mConfig.doubleTapGestureAmbient(UserHandle.USER_CURRENT);
         }
         return false;
     }
