@@ -510,6 +510,7 @@ android_library {
         "compose/facade/enabled/src/**/*.kt",
         ":faltu-depth-srcs",
         ":faltu-island-srcs",
+        ":faltu-bar-srcs",
     ] + select(product_variable("debuggable"), {
         true: [":DebugJavaFiles"],
         false: [":ReleaseJavaFiles"],

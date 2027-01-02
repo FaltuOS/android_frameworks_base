@@ -115,6 +115,14 @@
                         android:layout_height="match_parent"
                         android:orientation="horizontal"
                         android:clipChildren="false"/>
+                    <!-- FALTU OS: status bar icons on the start side -->
+                    <LinearLayout
+                        android:id="@+id/faltu_bar_left"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:clipChildren="false"/>
 
                 </LinearLayout>
             </FrameLayout>
@@ -161,6 +169,14 @@
                      android:layout_gravity="center_vertical"
                      android:layout_width="wrap_content"
                      android:layout_height="@dimen/status_bar_icon_container_height" />
+                <!-- FALTU OS: status bar icons on the end side -->
+                <LinearLayout
+                    android:id="@+id/faltu_bar_right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:clipChildren="false"/>
             </com.android.keyguard.AlphaOptimizedLinearLayout>
         </FrameLayout>
     </LinearLayout>

@@ -127,6 +127,7 @@ public class PhoneStatusBarView extends FrameLayout {
     public void onFinishInflate() {
         super.onFinishInflate();
         mCutoutSpace = findViewById(R.id.cutout_space_view);
+        os.faltu.bar.FaltuBar.attach(this);
 
         updateResources();
     }
